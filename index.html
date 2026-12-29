@@ -388,7 +388,7 @@ const moving=()=>!!G&&!calm.matches&&pref('mov')==='on';
 const tick=t=>lenis?.raf(t*1000);
 function motionSet(){const on=moving();document.documentElement.classList.toggle('mv',on);if(!on)settle();if(on&&window.Lenis&&!lenis){lenis=new Lenis({lerp:.14,allowNestedScroll:true});G.ticker.add(tick);G.ticker.lagSmoothing(500,33)}else if(!on&&lenis){G.ticker.remove(tick);lenis.destroy();lenis=null}}
 // Hamma harakatni yakuniy holatga olib keladi: raqam hech qachon yarim yo'lda qolmaydi
-function settle(){seen?.disconnect();seen=null;const r=run;run=[];r.forEach(t=>t.progress(1).kill());if(G)G.set('[data-wait]',{clearProps:'opacity,transform'});document.querySelectorAll('[data-wait]').forEach(e=>e.removeAttribute('data-wait'))}
+function settle(){seen?.disconnect();seen=null;const r=run;run=[];r.forEach(t=>t.progress(1).kill());const w=[...document.querySelectorAll('[data-wait]')];if(G&&w.length)G.set(w,{clearProps:'opacity,transform'});w.forEach(e=>e.removeAttribute('data-wait'))}
 const go1=t=>{run.push(t);return t};
 function countUp(e){const w=document.createTreeWalker(e,4);let n;while(n=w.nextNode()){const end=n.data,m=/^([−+]?)(\d[\d\u00a0\u202f ]*)(,\d+)?(%?)$/.exec(end.trim());if(!m)continue;const to=+(m[2].replace(/\D/g,'')+(m[3]||'').replace(',','.')),d=m[3]?m[3].length-1:0;if(to<10)continue;const x=n,o={v:to*.6};let last=end;
  const put=s=>{if(x.data!==last)return false;x.data=last=s;return true};
